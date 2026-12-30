@@ -1,0 +1,143 @@
+<!doctype html><html lang=cs><meta charset=utf-8><title>Jadran • 0.9.1</title>
+<style>
+body{margin:0;background:#103445;color:white;font:14px Segoe UI;user-select:none;overflow:hidden}canvas{display:block;cursor:grab}aside,footer{position:absolute}aside,footer,#info,#deck{background:#062333e8;border:1px solid #ffffff36;border-radius:15px;padding:16px;box-shadow:0 6px 30px #00263730}aside{top:22px;left:22px;width:210px}b{color:#6be6ce;letter-spacing:2px;font-size:12px}h2{font-weight:500;margin:6px 0 16px}label{display:block;margin-top:5px}[hidden]{display:none!important}input:disabled{opacity:.35}input{width:100%;accent-color:#52daca}output{float:right;font-weight:bold}footer{bottom:22px;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:2}strong{font:500 24px Segoe UI;margin:0 16px 0 5px}button{border:none;background:#255064;color:white;border-radius:7px;padding:9px;cursor:pointer;margin:4px 2px}button:hover{background:#087e7e}#info{line-height:1.75}#tip{color:#ffe598}small{color:#b4d2de}
+aside{max-height:calc(100vh - 76px);overflow:auto}#right{position:absolute;top:22px;right:22px;bottom:144px;width:259px;display:flex;flex-direction:column;gap:10px;pointer-events:none}#right>div{pointer-events:auto;padding:12px 14px;overflow:auto}#info{flex:none;max-height:60%}#deck{min-height:0}summary{cursor:pointer;color:#b4d2de}#tabs{display:flex;gap:4px;margin-bottom:8px}#tabs button{flex:1;margin:0;padding:7px 0}button[aria-pressed=true]{background:#0b8078}button:disabled,select:disabled{opacity:.35}.line{display:grid;grid-template-columns:1fr auto auto auto;gap:3px 4px;align-items:center;padding:4px 6px;border-radius:7px}.line.on{background:#ffffff14}.line button{margin:0;padding:4px 9px}.bar{grid-column:1/-1;position:relative;height:16px;background:#ffffff14;border-radius:4px;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0}.bar small{position:relative;padding-left:6px;font-size:11px;line-height:16px;color:#fff;text-shadow:0 0 3px #000}.info{white-space:pre-line;line-height:1.5;margin:4px 0}select{width:100%;background:#255064;color:#fff;border:0;border-radius:7px;padding:8px;margin:4px 0;font:14px Segoe UI}#task{position:absolute;top:22px;left:282px;right:293px;max-width:640px;margin:auto;background:#062333e8;border:1px solid #ffffff36;border-radius:15px;padding:12px 16px;line-height:1.55}#task h3,.card h3{margin:0 0 4px;font-weight:500;font-size:16px}#goals{columns:2;margin-top:6px}#goals span{display:block;break-inside:avoid;color:#b4d2de}#goals .ok{color:#6be6ce}
+.modal{position:fixed;inset:0;background:#041a26b8;display:grid;place-items:center;z-index:5;overflow:auto;align-items:safe center}.card{margin:20px 0;background:#062333;border:1px solid #ffffff36;border-radius:15px;padding:22px 26px;width:min(760px,calc(100vw - 80px));line-height:1.55}.card h2{margin:4px 0 10px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:6px 0 14px}.pick button{margin:0;text-align:left;padding:11px 13px;line-height:1.4;font:14px Segoe UI}.pick button[aria-pressed=true]{outline:2px solid #6be6ce;background:#0b5e68}.pick small{display:block}.pick h4{grid-column:1/-1;margin:8px 0 0;font-weight:500;color:#b4d2de}#map{width:100%;border-radius:10px;background:#0b3a4c;margin:8px 0}#notes{margin:6px 0 10px;padding-left:20px}
+#levels{margin:4px 0 10px}#advice{color:#ffe598}.card.wide{width:min(1180px,calc(100vw - 80px))}.table{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:18px;margin:8px 0}#chart{width:100%;border-radius:10px;cursor:crosshair;touch-action:none}input[type=number]{box-sizing:border-box;background:#255064;border:0;border-radius:7px;color:#fff;padding:8px;font:16px Segoe UI}.answers button{display:block;width:100%;text-align:left;font:15px Segoe UI;margin:6px 0}.answers button:disabled{opacity:1}.answers .right{background:#0b8058}.answers .wrong{background:#9c3427}.pic svg{height:170px;border-radius:10px}#exam{white-space:pre-line;margin:6px 0}.source{color:#b4d2de}a{color:#6be6ce}details{margin:6px 0}
+#aim{position:absolute;left:0;top:0;pointer-events:none;z-index:2}#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-4px;border:1px solid #062333;border-radius:50%;background:#fff;pointer-events:none;display:none}.locked #dot{display:block}#dot.on{background:#40ffd1;width:12px;height:12px;margin:-7px}
+#aimbox{position:absolute;width:300px;background:#062333e8;border:1px solid #ffffff36;border-radius:11px;padding:9px 13px;line-height:1.45}#aimbox b{letter-spacing:0;font-size:15px;color:#fff}#aimbox small{display:block}#aimstate{color:#ffe598}#aimkeys{margin-top:3px;color:#6be6ce}kbd{display:inline-block;background:#e9f4f4;color:#062333;border-radius:4px;padding:0 7px;font:bold 13px Segoe UI;margin-right:6px}
+.locked aside,.locked #right{display:none}#pin{position:absolute;left:0;top:0;pointer-events:none;background:#ffd133;color:#2a2000;border-radius:9px;padding:3px 10px;font-weight:600;white-space:nowrap;z-index:1}
+#rose{position:absolute;right:22px;bottom:16px;width:259px;box-sizing:border-box;height:116px;display:flex;gap:10px;align-items:center;background:#062333e8;border:1px solid #ffffff36;border-radius:15px;padding:6px 10px}#rose svg{width:102px;height:102px;flex:none}#rose span,#rose small{display:block;line-height:1.5}#rose strong{display:block;font:600 14px Segoe UI;margin:0 0 3px}
+#lesson{position:absolute;top:22px;left:282px;right:293px;max-width:370px;margin:0;background:#062333f0;border:1px solid #ffd13390;border-radius:15px;padding:12px 16px;line-height:1.5}#lesson h3{margin:2px 0 4px;font-weight:600;font-size:17px}#lesson b{color:#ffd133;letter-spacing:1px}#lessonart{margin-top:6px;line-height:1.4}#lessonart svg{display:block;width:100%;font-family:Segoe UI}#lessonart figure{margin:0;flex:1;min-width:0;background:#0b3a4c;border-radius:9px;overflow:hidden}#lessonart .legend{background:none;padding-left:6px}#lessonart .pair{display:flex;gap:8px}#lessonart figcaption{text-align:center;color:#b4d2de;font-size:12px;padding-bottom:4px}#lessonart .pair figure:nth-child(1) figcaption{color:#6be6ce}#lessonart ol{margin:6px 0 0;padding-left:22px;color:#8fb0bd}#lessonart .on{color:#fff;font-weight:600}#lessonart .on::marker{color:#ffd133}#lessonart .past{text-decoration:line-through}#lessonart .hint{margin-top:6px;color:#fff}#lessonart .key{font-size:12px;color:#b4d2de;margin-top:4px}#lessonart .key i{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 5px 0 10px}#lessontodo{margin:6px 0 2px;color:#ffe598}#lessontodo.ok{color:#6be6ce}#lesson button{margin:6px 6px 0 0}.locked #lesson{left:22px;right:auto}.locked footer{padding:8px 16px;line-height:1.6;bottom:16px}.locked footer br,.locked footer>small:last-child{display:none}.locked #more{display:block}#aimbox.grip{width:auto;white-space:nowrap;text-align:center}
+</style>
+<style>#loading{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#103445}#loading[hidden]{display:none}#loading>div{width:min(420px,calc(100vw - 48px));line-height:1.55}#loading h1{font-weight:500;font-size:26px;margin:6px 0 14px}#loadbar{height:8px;border-radius:4px;background:#062333;overflow:hidden}#loadbar i{display:block;height:100%;width:0;background:#6be6ce}#loadtext{margin:10px 0}</style>
+<div id="loading"><div><b>◬　JADRAN</b><h1>Připravuji plavbu</h1><div id="loadbar" role="progressbar" aria-label="Načítání hry" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p id="loadtext" role="status">Načítám…</p><button id="loadgo" hidden></button></div></div>
+
+<aside><b>◬　JADRAN　 /　 0.9.1</b><h2 id="boatname"></h2><div id="sl"></div><button id="zero">Neutrál</button><button id="mid">Srovnat kolo</button><button id="auto">Držet kurz</button><button id="sails"></button><button id="fend"></button></aside>
+<div id="right"><div id="info"><button id="cam">C · Na palubu</button><button id="pause">Ⅱ Pauza</button><button id="reset" title="Znovu od začátku (R)">↺ R</button><button id="menuopen">M · Menu</button><br><span id="tip">Barevná lana ovládají plachty</span><details id="help"><summary>Ovládání</summary>C　 Na palubu a ven<br>WASD　 Chůze, myš rozhlížení<br>Shift + WASD　 Sprint<br>F　 Chopit a pustit, na co míříš<br>W S · A D　 Dobrat, povolit · točit<br>X　 Střed, neutrál, pustit lano<br>H　 Držet kurz<br>Tab　 Uvolnit kurzor<br>Zvenku jde táhnout za kolo, páky i otěže<br>Kolečko　 Přiblížení zvenku<br>← →　 Kormidlo　 ↑ ↓　 Motor<br>N　 Motory do neutrálu<br><span id="twinhelp">Q + W S　 Jen levý motor<br>E + W S　 Jen pravý motor<br>Q + N, E + N　 Neutrál jen jednoho<br></span>1–8　 Podat nebo vybrat lano<br>+ −　 Dobrat, povolit　 Del　 Pustit<br>B V　 Řetěz ven, dovnitř</details></div>
+<div id="deck"><div id="tabs"><button data-tab="lana">Lana</button><button data-tab="kotva">Kotva</button><button data-tab="plachty" id="sailtab">Plachty</button><button data-tab="more">Moře</button></div>
+<div data-panel="lana"><div id="lines"></div><small id="nolines">Lana se nabídnou u mola nebo u vyvazovací bóje. Podat jdou do 2,5 m.</small></div>
+<div data-panel="kotva" hidden><div id="anchorinfo" class="info"></div><button id="chainout" title="Podrž B">Vydávat řetěz</button><button id="chainin" title="Podrž V">Vybírat</button><button id="bridle">Odlehčovací lano</button></div>
+<div data-panel="plachty" hidden><div id="sailinfo" class="info"></div><button id="mainup"></button><span id="reefs"><button data-reef="0">Bez refu</button><button data-reef="1">1. ref</button><button data-reef="2">2. ref</button></span><label>Rozvinutí kosatky<output></output><input type="range" id="jibOut" min="0" max="100"></label><label>Kicking<output></output><input type="range" id="kicker" min="0" max="100"></label><label>Vozík hlavní otěže<output></output><input type="range" id="traveller" min="-100" max="100"></label><button id="back">Kosatka na návětří</button></div>
+<div data-panel="more" hidden><select id="preset" aria-label="Počasí"></select><div id="seainfo" class="info"></div><button id="windon">Ukazatele větru</button><button id="mob">Muž přes palubu</button><button id="rate">Čas 1×</button></div></div></div>
+<div id="dot"></div><div id="aim"><div id="aimbox" hidden><b id="aimname"></b><small id="aimwhat"></small><div id="aimstate"></div><div id="aimkeys"></div></div></div><div id="pin" hidden></div>
+<div id="rose"><svg viewBox="-58 -58 116 116" aria-label="Vítr vzhledem k lodi"></svg><div></div></div>
+<div id="lesson" hidden><b id="lessonstep"></b><h3 id="lessontitle"></h3><div id="lessontext"></div><div id="lessonart"></div><div id="lessontodo"></div><button id="lessonback">← Zpět</button><button id="lessonnext"></button><button id="lessonend">Ukončit lekci</button></div>
+<div id="task" hidden><h3 id="tasktitle"></h3><div id="taskbrief"></div><div id="advice"></div><div id="goals"></div></div>
+<div class="modal" id="menu"><div class="card"><b>◬　JADRAN</b><h2>Vyber loď a úlohu</h2><div class="pick" id="boats"></div><div id="levels"></div><div class="pick" id="tasks"></div><button id="export">Uložit postup do souboru</button><button id="import">Načíst postup</button><input type="file" id="file" accept=".json" hidden><br><small>Cvičný simulátor. Nenahrazuje výcvik na moři ani předepsanou praxi. Vlastnosti lodí jsou odhady.<br>Města: <a href="https://sketchfab.com/3d-models/grad-korcula-2017g-b600fb55bdbd4bd2abb94a9764832151" target="_blank" rel="noopener">Grad Korcula 2017g.</a>, autor <a href="https://sketchfab.com/NERO3D" target="_blank" rel="noopener">NERO3D</a>; <a href="https://sketchfab.com/3d-models/pisak-d85ca84945314bd99987d375510394a5" target="_blank" rel="noopener">Pisak</a> a <a href="https://sketchfab.com/3d-models/fazana-d2957c470abc43a28ac2106e5ac9b329" target="_blank" rel="noopener">Fazana</a>, autor <a href="https://sketchfab.com/obala" target="_blank" rel="noopener">Obala d.o.o. Split</a>; <a href="https://sketchfab.com/3d-models/sibenik-croatia-drone-sourced-city-scan-hq-f3afea1ae02643bebdf7d6aa7b846767" target="_blank" rel="noopener">Sibenik, Croatia: Drone-Sourced city scan (HQ)</a>, autor <a href="https://sketchfab.com/dok11" target="_blank" rel="noopener">dok11</a>. Vše licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, upraveno (ořez, zjednodušení, zmenšené textury).</small></div></div>
+<div class="modal" id="study" hidden><div class="card wide"><button id="studyback">← Menu</button><span id="studytabs"></span>
+<div id="study-mapa"><div id="navkinds"></div><div class="table"><div><canvas id="chart" width="1080" height="720"></canvas><small>Tažením změříš pravý směr a vzdálenost, kliknutím označíš polohu. <span id="chartpos"></span></small></div><div><p id="navtext"></p><small id="navkeys"></small><div id="navfields"></div><button id="navcheck">Zkontrolovat</button><button id="navnext">Nový příklad</button><div id="navresult" class="info"></div></div></div><small>Mapa, deklinace i deviace jsou smyšlené. Pro plavbu je nepoužívej.</small></div>
+<div id="study-test" hidden></div><div id="study-karty" hidden></div><div id="study-zdroje" hidden></div></div></div>
+<div class="modal" id="result" hidden><div class="card"><b id="resultstate"></b><h2 id="resulttitle"></h2><div id="metrics"></div><canvas id="map" width="1400" height="560"></canvas><ul id="notes"></ul><div id="exam"></div><button id="again">↺ Zkusit znovu</button><button id="tomenu">Menu</button></div></div>
+<footer><div id="hud"></div><small id="more"></small><br><small>CVÍČNÁ PLAVBA　 /　 Chování lodě zatím neověřil instruktor　 ·　 Mezerník pro pauzu</small></footer>
+<script>
+const GAME="hra-a579a90fad.js",FILES={"grafika/priroda/stromy-barva.webp":{"url":"data/stromy-barva-6bf615da12.webp","size":296852,"kind":"webp"},"grafika/priroda/cypris.bin":{"url":"data/cypris-c4d05810b3.bin","size":139253,"kind":"bin"},"grafika/priroda/stromy-normaly.webp":{"url":"data/stromy-normaly-f90de43147.webp","size":249518,"kind":"webp"},"grafika/priroda/oliva.bin":{"url":"data/oliva-1cd89c4acd.bin","size":256514,"kind":"bin"},"grafika/priroda/stromy-alfa.webp":{"url":"data/stromy-alfa-3f5fb14845.webp","size":445450,"kind":"webp"},"grafika/domy/kamen-n.webp":{"url":"data/kamen-n-380c737993.webp","size":72196,"kind":"webp"},"grafika/domy/omitka-n.webp":{"url":"data/omitka-n-5cdbbdf7aa.webp","size":1884,"kind":"webp"},"grafika/domy/tasky.webp":{"url":"data/tasky-faca337fcc.webp","size":63894,"kind":"webp"},"grafika/domy/tasky-n.webp":{"url":"data/tasky-n-86bb3492c8.webp","size":63150,"kind":"webp"},"grafika/domy/omitka2-n.webp":{"url":"data/omitka2-n-44ea9138cd.webp","size":4980,"kind":"webp"},"grafika/domy/omitka.webp":{"url":"data/omitka-79abf7cf54.webp","size":3340,"kind":"webp"},"grafika/domy/omitka2.webp":{"url":"data/omitka2-38abf16f5f.webp","size":16574,"kind":"webp"},"grafika/domy/kamen.webp":{"url":"data/kamen-23b2365aef.webp","size":40874,"kind":"webp"},"grafika/mesta/pisak.bin":{"url":"data/pisak-bbfb232010.bin","size":1923925,"kind":"bin"},"grafika/mesta/sibenik.webp":{"url":"data/sibenik-56c07554a0.webp","size":2953290,"kind":"webp"},"grafika/mesta/pisak.webp":{"url":"data/pisak-2d8701ed6b.webp","size":1820958,"kind":"webp"},"grafika/mesta/sibenik.bin":{"url":"data/sibenik-be4c603228.bin","size":2854332,"kind":"bin"},"grafika/mesta/fazana.webp":{"url":"data/fazana-bbfb953f8a.webp","size":1440374,"kind":"webp"},"grafika/mesta/fazana.bin":{"url":"data/fazana-09c8712014.bin","size":2247936,"kind":"bin"},"grafika/korcula/korcula.bin":{"url":"data/korcula-6be6ad30bb.bin","size":2823963,"kind":"bin"},"grafika/korcula/mesto0.webp":{"url":"data/mesto0-076815b889.webp","size":1473788,"kind":"webp"},"grafika/korcula/mesto2.webp":{"url":"data/mesto2-2271bc5639.webp","size":1484982,"kind":"webp"},"grafika/korcula/mesto1.webp":{"url":"data/mesto1-086031f1ad.webp","size":3010424,"kind":"webp"},"lagoon-data":{"url":"data/lagoon42_v3-c000772075.bin","size":4243166,"kind":"glb"},"bavaria-data":{"url":"data/bavaria46-e23ee22ac4.bin","size":1048372,"kind":"glb"},"manhattan-data":{"url":"data/manhattan52-57e239bc25.bin","size":1287799,"kind":"glb"}}
+// Stáhne data, ukazuje postup a spustí hru. GAME a FILES doplní build-web.cjs.
+{
+  const $ = id => document.getElementById(id), text = $('loadtext'), go = $('loadgo'), bar = $('loadbar')
+  const files = Object.entries(FILES), total = files.reduce((s, [, f]) => s + f.size, 0), mb = n => (n / 1e6).toFixed(0)
+  const data = window.jadranData = {}, done = {}
+  const ask = (message, label, action) => { text.textContent = message; go.textContent = label; go.hidden = false; go.onclick = () => { go.hidden = true; action() } }
+  const progress = () => {
+    const got = Math.min(total, Object.values(done).reduce((s, n) => s + n, 0)), pct = Math.floor(got / total * 100)
+    bar.firstElementChild.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct)
+    text.textContent = `Stahuji lodě a města: ${mb(got)} z ${mb(total)} MB`
+  }
+  async function download(id, f) {
+    const response = await fetch(f.url)
+    if (!response.ok) throw Error(`${f.url}: ${response.status}`)
+    const reader = response.body.getReader(), parts = []
+    done[id] = 0
+    for (;;) {
+      const { done: end, value } = await reader.read()
+      if (end) break
+      parts.push(value); done[id] += value.length; progress()
+    }
+    done[id] = f.size
+    let blob = new Blob(parts)
+    if (f.kind === 'webp') return data[id] = URL.createObjectURL(new Blob([blob], { type: 'image/webp' }))
+    // Některé servery gzip rozbalí samy, proto rozhoduje obsah a ne přípona.
+    const [a, b] = new Uint8Array(await blob.slice(0, 2).arrayBuffer())
+    if (a === 0x1f && b === 0x8b) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob()
+    if (f.kind === 'bin') return data[id] = new Uint8Array(await blob.arrayBuffer())
+    // Hra čte modely lodí ze stránky v base64, stejně jako v offline souboru.
+    const url = await new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => fail(r.error); r.readAsDataURL(blob) })
+    const holder = document.createElement('script')
+    holder.type = 'application/octet-stream'; holder.id = id; holder.textContent = url.slice(url.indexOf(',') + 1)
+    document.body.append(holder)
+    data[id] = true
+  }
+  async function load() {
+    progress()
+    try {
+      const queue = files.filter(([id]) => !data[id])
+      await Promise.all(Array.from({ length: 6 }, async () => { for (let next; next = queue.shift();) await download(...next) }))
+    } catch (e) {
+      console.warn(e)
+      return ask('Stahování se nepovedlo. Zkontroluj připojení, stažené části zůstanou.', 'Zkusit znovu', load)
+    }
+    text.textContent = 'Stavím scénu…'
+    // Chvíle, aby se text stihl vykreslit, než hra prohlížeč na chvíli zaměstná.
+    await new Promise(r => setTimeout(r, 60))
+    let broken = false
+    const note = () => { broken = true }
+    addEventListener('error', note)
+    const script = document.createElement('script')
+    script.src = GAME
+    const failed = () => ask('Hru se nepovedlo spustit. Zkus stránku načíst znovu nebo jiný prohlížeč.', 'Načíst znovu', () => location.reload())
+    script.onerror = failed
+    script.onload = () => { removeEventListener('error', note); if (broken && !window.jadran) failed(); else $('loading').hidden = true }
+    document.body.append(script)
+  }
+  if (location.protocol === 'file:') text.textContent = 'Tahle verze potřebuje web. Z disku otevři Jadran.html.'
+  else if (!window.DecompressionStream || !document.createElement('canvas').getContext('webgl2')) text.textContent = 'Prohlížeč hru neumí spustit. Použij aktuální Chrome, Edge nebo Firefox se zapnutou grafickou akcelerací.'
+  else if (matchMedia('(hover: none) and (pointer: coarse)').matches) ask(`Hra potřebuje klávesnici a myš, na telefonu ji neovládneš. Stáhne se ${mb(total)} MB.`, 'Přesto načíst', load)
+  else load()
+}
+</script><!--The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Kaustiky a lom vody podle threejs-water:
+MIT License
+
+Original work Copyright (c) 2011 Evan Wallace
+Modified work Copyright (c) 2026 Yong Su
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
